@@ -1,6 +1,6 @@
 # Coordinate registration handoff
 
-Last reviewed: 2026-11-28
+Last reviewed: 2026-11-29
 
 ## Repository guardrails
 
@@ -91,8 +91,22 @@ Last reviewed: 2026-11-28
 - The first Chapter 10 review workflow attempt exposed a missing inactive-candidate `source` field. The candidate records were corrected to match the repository validator (`annotated` for visible labels; `not_found_in_annotated_reference` plus pending status for バケツ), and the subsequent review workflow passed.
 - The public Chapter 10 atwiki page lists only the annotated and clean-base attachments. Its attachment-history and revision-history links returned 403, so no older/full alternative image was recovered.
 
+
+## 2026-11-29 source audit: Chapters 6–7
+
+- Re-opened the public source page [記憶探索](https://w.atwiki.jp/eden_jp/pages/46.html). Its current attachment list exposes one annotated image and one clean image for each chapter, with no additional uncropped variant listed:
+  - Chapter 6: annotated `attach/46/153/第6章.jpeg`; clean `attach/46/149/第6章無加工.jpeg`.
+  - Chapter 7: annotated `attach/46/154/第7章.jpeg`; clean `attach/46/150/第7章無加工.jpeg`.
+  - Chapter 8: annotated `attach/46/155/第8章.jpeg`; clean `attach/46/152/第8章無加工.jpeg`.
+  - Chapter 9: annotated `attach/46/156/第9章.jpeg`; clean `attach/46/151/第9章無加工.jpeg`.
+  - Chapter 10: annotated `attach/46/157/第10章.jpeg`; clean `attach/46/158/第10章無加工.jpeg`.
+- The page's upload-history endpoint (`/attach_backup/46.html`) and revision-history endpoint (`/backupx/46/list.html`) both returned HTTP 403. Older uploads cannot be inspected through those public links at this time.
+- Re-opened the Chapter 6 and Chapter 7 annotated/clean pairs from the page and confirmed that the existing edge-clipped review lists match the visible source. Chapter 6 remains at 27 complete candidates / 5 pending; Chapter 7 remains at 25 complete candidates / 10 pending. No coordinate values were changed or promoted in this audit.
+- This source-page audit is provenance only; it does not establish live-game screen alignment or authorize runtime coordinates.
+
 ## Next work
 
-1. Search for fuller or alternate Chapter 10 annotation material to resolve トランシーバー, ロープ, レンチ, 木片, and the separate catalog item バケツ. If no better source exists, leave them pending.
-2. Search for uncropped references that could resolve the existing Chapter 6–9 edge-clipped and missing-label cases, in chapter order. Do not infer missing boundaries.
-3. Keep Chapters 6–10 runtime datasets empty until every label box in a chapter is fully grounded. Preserve the Chapter 5 baseline and all runtime matching/highlight behavior.
+1. Continue Chapter 6 first: search independently published copies or archives for a wider source that shows the complete backing rectangles for バードフィーダー, ハンカチ, スクールバッグ, 鉢植え, and ラケット. If none is available, preserve all five as pending and move to Chapter 7 without estimating their missing edges.
+2. Apply the same alternate-source check to Chapter 7's ten edge-clipped labels. Preserve pending status if no complete source exists.
+3. Then continue Chapters 8, 9, and 10 in order, resolving only source-grounded edge/missing-label cases. Keep the current Chapter 8 catalog discrepancy (ネジ missing / ポップコーン extra), Chapter 9 missing ランチ, and Chapter 10 missing バケツ plus edge/near-edge cases explicit.
+4. Keep Chapters 6–10 runtime datasets empty until every catalog label in a chapter has a complete, visually grounded box. Preserve Chapter 5 and all runtime matching/highlight behavior.
