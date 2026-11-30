@@ -712,5 +712,15 @@
       "width": 1404,
       "height": 2496
     }
+  },
+  "sourceAudit": {
+    "reviewedAt": "2026-11-30",
+    "sourcePage": "https://w.atwiki.jp/eden_jp/pages/46.html",
+    "annotatedImage": "https://img.atwiki.jp/eden_jp/attach/46/153/%E7%AC%AC6%E7%AB%A0.jpeg",
+    "cleanImage": "https://img.atwiki.jp/eden_jp/attach/46/149/%E7%AC%AC6%E7%AB%A0%E7%84%A1%E5%8A%A0%E5%B7%A5.jpeg",
+    "alternateSourceSearch": "No independent or wider copy located for Chapter 6 in searches for the chapter title and the five edge-clipped item names.",
+    "uploadHistoryHttpStatus": 403,
+    "pageRevisionHistoryHttpStatus": 403,
+    "coordinateAction": "No bounds changed. Keep バードフィーダー, ハンカチ, スクールバッグ, 鉢植え, and ラケット pending because their backing rectangles are clipped by the source-image edge."
   }
 }
