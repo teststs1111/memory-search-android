@@ -1,6 +1,6 @@
 # Coordinate registration handoff
 
-Last reviewed: 2026-11-29
+Last reviewed: 2026-11-30
 
 ## Repository guardrails
 
@@ -104,9 +104,20 @@ Last reviewed: 2026-11-29
 - Re-opened the Chapter 6 and Chapter 7 annotated/clean pairs from the page and confirmed that the existing edge-clipped review lists match the visible source. Chapter 6 remains at 27 complete candidates / 5 pending; Chapter 7 remains at 25 complete candidates / 10 pending. No coordinate values were changed or promoted in this audit.
 - This source-page audit is provenance only; it does not establish live-game screen alignment or authorize runtime coordinates.
 
+
+## 2026-11-30 source audit: Chapters 6–10
+
+- Re-opened the live [記憶探索 source page](https://w.atwiki.jp/eden_jp/pages/46.html) and directly opened the annotated and clean image links for Chapters 6–10. The current page lists one annotated image and one clean image per chapter; no additional uncropped attachment is listed. The source page identifies Chapter 6 as 学園の中庭, Chapter 7 as 心理評価センター, Chapter 8 as ゲームセンター(閉店), Chapter 9 as 第１補給倉庫前, and Chapter 10 as 第２沿岸区域.
+- Repeated independent web searches using each chapter title and the affected item names did not locate another hosted copy or wider source image for Chapters 6–10. This is a search result, not proof that no private/community copy exists.
+- The page's upload-history link and revision-history link were opened again and both returned HTTP 403. Older attachment versions and prior page revisions remain inaccessible through the public endpoints.
+- Revalidated the Chapter 6 and 7 candidate JSON geometry on the 563×1000 basis: Chapter 6 has 32 unique catalog entries with sourceRect/bounds consistency and 27 complete / 5 edge-pending; Chapter 7 has 35 unique entries with sourceRect/bounds consistency and 25 complete / 10 edge-pending. Their runtime datasets remain empty and their candidate files remain runtime-disabled.
+- Reopened the Chapter 8 annotated/clean pair and reviewed its candidate records: 26 complete, six edge-clipped pending, catalog item ネジ missing from the annotation, and extra annotation label ポップコーン. No candidate coordinates were changed. Chapter 8 runtime data remains empty.
+- Added a `sourceAudit` provenance block to the Chapter 6, 7, and 8 candidate JSON files. These metadata-only commits preserve every existing candidate rectangle, pending status, overlap record, and runtime dataset. No gameplay or OCR matching code was changed.
+- Chapters 9 and 10 source pairs were also reopened. Their existing review records remain unchanged: Chapter 9 retains three edge-clipped, two near-edge, and missing ランチ; Chapter 10 retains three edge-clipped, one near-edge, and missing バケツ. No alternative source was found in this pass.
+- No real-device test or live-game coordinate alignment is claimed.
+
 ## Next work
 
-1. Continue Chapter 6 first: search independently published copies or archives for a wider source that shows the complete backing rectangles for バードフィーダー, ハンカチ, スクールバッグ, 鉢植え, and ラケット. If none is available, preserve all five as pending and move to Chapter 7 without estimating their missing edges.
-2. Apply the same alternate-source check to Chapter 7's ten edge-clipped labels. Preserve pending status if no complete source exists.
-3. Then continue Chapters 8, 9, and 10 in order, resolving only source-grounded edge/missing-label cases. Keep the current Chapter 8 catalog discrepancy (ネジ missing / ポップコーン extra), Chapter 9 missing ランチ, and Chapter 10 missing バケツ plus edge/near-edge cases explicit.
-4. Keep Chapters 6–10 runtime datasets empty until every catalog label in a chapter has a complete, visually grounded box. Preserve Chapter 5 and all runtime matching/highlight behavior.
+1. Continue with Chapter 9's unresolved source cases, then Chapter 10, using the same alternate-source search. Do not estimate missing rectangle edges or promote candidates without a complete reference.
+2. If no better source appears, keep the affected items pending and keep Chapters 6–10 runtime datasets empty. Preserve the Chapter 5 baseline and all runtime matching/highlight behavior.
+3. Revisit any item only when a wider annotated reference or user-provided exact source becomes available; a live-game screenshot is required only to validate actual screen alignment, not to invent missing annotation-frame geometry.
