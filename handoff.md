@@ -17,6 +17,7 @@ Last reviewed: 2026-11-30
 - Runtime dataset: `app/src/main/assets/stages/chapter_5.json`, 34 items, `dataStatus: verified`.
 - Reference pair: `reference/chapter_05/annotated.jpg` and `reference/chapter_05/base.jpg`, 563×1000 coordinate basis.
 - The user's requested 双眼鏡 correction is currently `sourceRect: [446, 568, 542, 608]`, normalized bounds `left=0.7922, top=0.568, right=0.9627, bottom=0.608`. This aligns with the visible purple label rectangle in the committed annotated reference; the other 33 candidate boxes were preserved.
+- Re-opened the original annotated source on 2026-11-30 and visually confirmed that the complete purple backing is visible and inset from the right edge. The candidate file now records the exact source URL, rectangle, and review provenance; no arbitrary clamping or changes to the other 33 boxes were made.
 - The Chapter 5 source-image alignment is reviewed offline only. Actual phone overlay alignment and live OCR behavior have not been device-verified.
 
 ## Chapter 6 review
