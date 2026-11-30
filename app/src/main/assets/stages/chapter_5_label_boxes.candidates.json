@@ -624,5 +624,20 @@
       "status": "candidate_needs_visual_review"
     }
   ],
-  "sourceImage": "https://img.atwiki.jp/eden_jp/attach/46/125/%E7%AC%AC5%E7%AB%A0.jpeg"
+  "sourceImage": "https://img.atwiki.jp/eden_jp/attach/46/125/%E7%AC%AC5%E7%AB%A0.jpeg",
+  "sourceAudit": {
+    "reviewedAt": "2026-11-30",
+    "sourcePage": "https://w.atwiki.jp/eden_jp/pages/46.html",
+    "annotatedImage": "https://img.atwiki.jp/eden_jp/attach/46/125/%E7%AC%AC5%E7%AB%A0.jpeg",
+    "cleanImage": "https://img.atwiki.jp/eden_jp/attach/46/124/%E7%AC%AC5%E7%AB%A0%E7%84%A1%E5%8A%A0%E5%B7%A5.jpeg",
+    "itemName": "双眼鏡",
+    "sourceRect": [
+      446,
+      568,
+      542,
+      608
+    ],
+    "visualEvidence": "The complete purple backing rectangle is visible in the original annotated image and is inset from the right image edge. The recorded rectangle follows that visible backing; it is not clamped to the image boundary.",
+    "otherChapter5CandidateBoxesPreserved": 33
+  }
 }
