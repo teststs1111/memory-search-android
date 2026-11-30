@@ -1003,5 +1003,15 @@
       "visualReviewStatus": "catalog_item_not_found_in_reference",
       "pendingReason": "No matching label is present in the annotated Chapter 9 reference; no coordinate is assigned."
     }
-  ]
+  ],
+  "sourceAudit": {
+    "reviewedAt": "2026-11-30",
+    "sourcePage": "https://w.atwiki.jp/eden_jp/pages/46.html",
+    "annotatedImage": "https://img.atwiki.jp/eden_jp/attach/46/156/%E7%AC%AC9%E7%AB%A0.jpeg",
+    "cleanImage": "https://img.atwiki.jp/eden_jp/attach/46/151/%E7%AC%AC9%E7%AB%A0%E7%84%A1%E5%8A%A0%E5%B7%A5.jpeg",
+    "alternateSourceSearch": "No independent or wider copy located for Chapter 9 in searches for the chapter title and unresolved item names.",
+    "uploadHistoryHttpStatus": 403,
+    "pageRevisionHistoryHttpStatus": 403,
+    "coordinateAction": "No bounds changed. Keep クッション, プリン, 作業用手袋 edge-clipped; ヘッドホン and タブレット near-edge pending; keep ランチ without coordinates because no matching annotated label is visible."
+  }
 }
