@@ -12,6 +12,17 @@ on:
       - "app/src/main/assets/stages/chapter_10.json"
       - "app/src/main/assets/stages/item_catalogs.json"
       - "reference/chapter_10/UPLOAD_HERE.md"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/review-chapter10-label-boxes.yml"
+      - "tools/render_chapter10_label_boxes.py"
+      - "tools/tests/test_chapter10_candidate_review.py"
+      - "app/src/main/assets/stages/chapter_10_label_boxes.candidates.json"
+      - "app/src/main/assets/stages/chapter_10.json"
+      - "app/src/main/assets/stages/item_catalogs.json"
+      - "reference/chapter_10/UPLOAD_HERE.md"
   workflow_dispatch:
 
 permissions:
