@@ -66,4 +66,18 @@ class StageTargetResolverTest {
     fun returnsNoTargetsForNonPositiveLimit() {
         assertEquals(emptyList<StageItem>(), StageTargetResolver.resolve(dataset(), listOf("バリケード"), 0))
     }
+
+    @Test
+    fun partialVerifiedDatasetResolvesOnlyRegisteredExactNames() {
+        val partial = dataset(
+            items = listOf(StageItem("registered", "バルーン", 0.2, 0.3))
+        )
+
+        val resolved = StageTargetResolver.resolve(
+            partial,
+            listOf("未登録アイテム", "バルーン", "バルーン")
+        )
+
+        assertEquals(listOf("registered"), resolved.map { it.itemId })
+    }
 }
