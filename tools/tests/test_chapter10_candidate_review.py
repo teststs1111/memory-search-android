@@ -39,11 +39,16 @@ class Chapter10CandidateReviewTests(unittest.TestCase):
         self.assertEqual(sha256(ANNOTATED_IMAGE),data["sourceImage"]["annotatedSha256"])
         self.assertEqual(sha256(BASE_IMAGE),data["sourceImage"]["baseSha256"])
 
-    def test_runtime_dataset_stays_pending_and_empty(self):
+    def test_runtime_dataset_contains_only_partial_verified_subset(self):
         self.assertFalse(self.candidates["runtimeEnabled"])
-        self.assertEqual(self.candidates["dataStatus"],"partially_reviewed_candidate_only")
-        self.assertEqual(self.runtime["dataStatus"],"awaiting_coordinate_verification")
-        self.assertEqual(self.runtime["items"],[])
+        self.assertEqual(self.runtime["dataStatus"], "verified")
+        self.assertEqual(self.runtime["registrationStatus"], "partial_verified_subset")
+        self.assertEqual(self.runtime["registeredItemCount"], 7)
+        self.assertEqual(len(self.runtime["items"]), 7)
+        self.assertEqual(
+            self.runtime["candidateSource"],
+            "app/src/main/assets/stages/chapter_10_label_boxes.candidates.json",
+        )
 
     def test_source_rectangles_match_normalized_bounds(self):
         basis=self.candidates["imageSize"]
