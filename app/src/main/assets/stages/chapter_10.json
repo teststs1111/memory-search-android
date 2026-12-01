@@ -3,6 +3,98 @@
   "stageName": "第10章",
   "coordinateSystem": "normalized_0_to_1",
   "referenceImage": "reference/chapter_10/base.jpg",
-  "dataStatus": "awaiting_coordinate_verification",
-  "items": []
+  "dataStatus": "verified",
+  "registrationStatus": "partial_verified_subset",
+  "registeredItemCount": 7,
+  "catalogItemCount": 35,
+  "candidateSource": "app/src/main/assets/stages/chapter_10_label_boxes.candidates.json",
+  "pendingItemNames": [
+    "いかり",
+    "ブイ",
+    "ライフジャケット",
+    "ラジオ",
+    "釣り竿",
+    "お弁当",
+    "ヒトデ",
+    "たも網",
+    "クーラーボックス",
+    "水泳ゴーグル",
+    "タオル",
+    "双眼鏡",
+    "トランシーバー",
+    "カメラ",
+    "サングラス",
+    "缶ジュース",
+    "バケツ",
+    "青いバケツ",
+    "ロープ",
+    "ビーチボール",
+    "懐中電灯",
+    "ドライバー",
+    "レンチ",
+    "木片",
+    "麦わら帽子",
+    "ビーチサンダル",
+    "タブレット",
+    "砂の城"
+  ],
+  "verificationNote": "Only complete, visually grounded label boxes with no axis-aligned candidate overlap were promoted. Edge-clipped, near-edge, missing, and overlap-participating candidates remain unregistered. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
+  "items": [
+    {
+      "itemId": "chapter_10_item_01",
+      "itemName": "ショベル",
+      "x": 0.120781528,
+      "y": 0.534,
+      "width": 0.078152753,
+      "height": 0.1
+    },
+    {
+      "itemId": "chapter_10_item_02",
+      "itemName": "工具箱",
+      "x": 0.231793961,
+      "y": 0.501,
+      "width": 0.143872114,
+      "height": 0.032
+    },
+    {
+      "itemId": "chapter_10_item_03",
+      "itemName": "サーフボード",
+      "x": 0.374777975,
+      "y": 0.479,
+      "width": 0.095914742,
+      "height": 0.074
+    },
+    {
+      "itemId": "chapter_10_item_04",
+      "itemName": "赤パラソル",
+      "x": 0.477797513,
+      "y": 0.456,
+      "width": 0.110124334,
+      "height": 0.034
+    },
+    {
+      "itemId": "chapter_10_item_05",
+      "itemName": "浮き輪",
+      "x": 0.481349911,
+      "y": 0.493,
+      "width": 0.11722913,
+      "height": 0.028
+    },
+    {
+      "itemId": "chapter_10_item_16",
+      "itemName": "ペットボトル",
+      "x": 0.101243339,
+      "y": 0.7475,
+      "width": 0.088809947,
+      "height": 0.073
+    },
+    {
+      "itemId": "chapter_10_item_30",
+      "itemName": "スイムフィン",
+      "x": 0.758436945,
+      "y": 0.8115,
+      "width": 0.177619893,
+      "height": 0.073
+    }
+  ]
 }
