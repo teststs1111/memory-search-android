@@ -3,6 +3,146 @@
   "stageName": "第9章",
   "coordinateSystem": "normalized_0_to_1",
   "referenceImage": "reference/chapter_09/base.jpg",
-  "dataStatus": "awaiting_coordinate_verification",
-  "items": []
+  "dataStatus": "verified",
+  "registrationStatus": "partial_verified_subset",
+  "registeredItemCount": 14,
+  "catalogItemCount": 34,
+  "candidateSource": "app/src/main/assets/stages/chapter_9_label_boxes.candidates.json",
+  "pendingItemNames": [
+    "クッション",
+    "リンゴ",
+    "懐中電灯",
+    "ペットボトル",
+    "牛乳瓶",
+    "ヘッドホン",
+    "タブレット",
+    "木製スタンプ",
+    "トランシーバー",
+    "缶詰",
+    "ほうき",
+    "リュック",
+    "スニーカー",
+    "鍵",
+    "プリン",
+    "ビニールテープ",
+    "弁当箱",
+    "スプーン",
+    "作業用手袋",
+    "ランチ"
+  ],
+  "verificationNote": "Only complete, visually grounded label boxes with no axis-aligned candidate overlap were promoted. Edge-clipped, near-edge, missing, and overlap-participating candidates remain unregistered. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
+  "items": [
+    {
+      "itemId": "chapter_9_item_01",
+      "itemName": "バスケットボール",
+      "x": 0.421847247,
+      "y": 0.327,
+      "width": 0.172291297,
+      "height": 0.048
+    },
+    {
+      "itemId": "chapter_9_item_02",
+      "itemName": "安全ヘルメット",
+      "x": 0.381882771,
+      "y": 0.4145,
+      "width": 0.174067496,
+      "height": 0.047
+    },
+    {
+      "itemId": "chapter_9_item_03",
+      "itemName": "消火器",
+      "x": 0.6669627,
+      "y": 0.455,
+      "width": 0.072824156,
+      "height": 0.086
+    },
+    {
+      "itemId": "chapter_9_item_04",
+      "itemName": "鉢植え",
+      "x": 0.804618117,
+      "y": 0.508,
+      "width": 0.138543517,
+      "height": 0.084
+    },
+    {
+      "itemId": "chapter_9_item_07",
+      "itemName": "傘",
+      "x": 0.280639432,
+      "y": 0.573,
+      "width": 0.09946714,
+      "height": 0.05
+    },
+    {
+      "itemId": "chapter_9_item_11",
+      "itemName": "工具箱",
+      "x": 0.756660746,
+      "y": 0.6135,
+      "width": 0.163410302,
+      "height": 0.041
+    },
+    {
+      "itemId": "chapter_9_item_12",
+      "itemName": "ちりとり",
+      "x": 0.912966252,
+      "y": 0.589,
+      "width": 0.046181172,
+      "height": 0.052
+    },
+    {
+      "itemId": "chapter_9_item_17",
+      "itemName": "バナナ",
+      "x": 0.280639432,
+      "y": 0.729,
+      "width": 0.09946714,
+      "height": 0.034
+    },
+    {
+      "itemId": "chapter_9_item_18",
+      "itemName": "電卓",
+      "x": 0.280639432,
+      "y": 0.663,
+      "width": 0.09946714,
+      "height": 0.04
+    },
+    {
+      "itemId": "chapter_9_item_21",
+      "itemName": "メジャー",
+      "x": 0.257548845,
+      "y": 0.78,
+      "width": 0.156305506,
+      "height": 0.03
+    },
+    {
+      "itemId": "chapter_9_item_30",
+      "itemName": "レンチ",
+      "x": 0.195381883,
+      "y": 0.932,
+      "width": 0.213143872,
+      "height": 0.042
+    },
+    {
+      "itemId": "chapter_9_item_31",
+      "itemName": "ドライバー",
+      "x": 0.195381883,
+      "y": 0.976,
+      "width": 0.213143872,
+      "height": 0.046
+    },
+    {
+      "itemId": "chapter_9_item_32",
+      "itemName": "タンブラー",
+      "x": 0.378330373,
+      "y": 0.9475,
+      "width": 0.138543517,
+      "height": 0.071
+    },
+    {
+      "itemId": "chapter_9_item_33",
+      "itemName": "バーコードスキャナー",
+      "x": 0.531083481,
+      "y": 0.9475,
+      "width": 0.163410302,
+      "height": 0.071
+    }
+  ]
 }
