@@ -3,6 +3,110 @@
   "stageName": "第8章",
   "coordinateSystem": "normalized_0_to_1",
   "referenceImage": "reference/chapter_08/base.jpg",
-  "dataStatus": "awaiting_coordinate_verification",
-  "items": []
+  "dataStatus": "verified",
+  "registrationStatus": "partial_verified_subset",
+  "registeredItemCount": 9,
+  "catalogItemCount": 33,
+  "candidateSource": "app/src/main/assets/stages/chapter_8_label_boxes.candidates.json",
+  "pendingItemNames": [
+    "キーホルダー",
+    "ラッキーボックス",
+    "星型クッション",
+    "ゲーム機張り紙",
+    "ネオンサイン",
+    "ロボット",
+    "トランシーバー",
+    "バスケットボール",
+    "ゲームカード",
+    "マイク",
+    "ヘッドホン",
+    "懐中電灯",
+    "作業用手袋",
+    "キャンディアソート",
+    "ネコのぬいぐるみ",
+    "ネジ",
+    "ドライバー",
+    "ゲームパッド",
+    "ゴールドコイン",
+    "レンチ",
+    "ハンマー",
+    "ネコの缶バッジ",
+    "薬莢",
+    "ネジ入れ"
+  ],
+  "verificationNote": "Only complete, visually grounded label boxes with no axis-aligned candidate overlap were promoted. Edge-clipped, near-edge, missing, and overlap-participating candidates remain unregistered. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
+  "items": [
+    {
+      "itemId": "chapter_8_item_05",
+      "itemName": "フィギュア",
+      "x": 0.106571936,
+      "y": 0.3095,
+      "width": 0.131438721,
+      "height": 0.057
+    },
+    {
+      "itemId": "chapter_8_item_06",
+      "itemName": "おもちゃ剣",
+      "x": 0.312611012,
+      "y": 0.293,
+      "width": 0.170515098,
+      "height": 0.056
+    },
+    {
+      "itemId": "chapter_8_item_07",
+      "itemName": "クレーンアーム",
+      "x": 0.55062167,
+      "y": 0.369,
+      "width": 0.26642984,
+      "height": 0.086
+    },
+    {
+      "itemId": "chapter_8_item_08",
+      "itemName": "缶ジュース",
+      "x": 0.404085258,
+      "y": 0.4785,
+      "width": 0.165186501,
+      "height": 0.055
+    },
+    {
+      "itemId": "chapter_8_item_09",
+      "itemName": "ウサギのぬいぐるみ",
+      "x": 0.706039076,
+      "y": 0.479,
+      "width": 0.253996448,
+      "height": 0.07
+    },
+    {
+      "itemId": "chapter_8_item_18",
+      "itemName": "プリクラ",
+      "x": 0.876554174,
+      "y": 0.661,
+      "width": 0.126110124,
+      "height": 0.068
+    },
+    {
+      "itemId": "chapter_8_item_20",
+      "itemName": "アヒルぬいぐるみ",
+      "x": 0.604795737,
+      "y": 0.724,
+      "width": 0.239786856,
+      "height": 0.066
+    },
+    {
+      "itemId": "chapter_8_item_21",
+      "itemName": "青カプセル",
+      "x": 0.269982238,
+      "y": 0.749,
+      "width": 0.152753108,
+      "height": 0.05
+    },
+    {
+      "itemId": "chapter_8_item_29",
+      "itemName": "電球",
+      "x": 0.877442274,
+      "y": 0.9345,
+      "width": 0.145648313,
+      "height": 0.047
+    }
+  ]
 }
