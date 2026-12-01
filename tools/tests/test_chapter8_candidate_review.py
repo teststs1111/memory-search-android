@@ -134,15 +134,16 @@ class Chapter8CandidateReviewTests(unittest.TestCase):
             self.candidates["visualReview"]["detectorOutputUsedAsCoordinateSource"]
         )
 
-    def test_chapter_eight_runtime_coordinates_remain_disabled(self):
+    def test_runtime_dataset_contains_only_partial_verified_subset(self):
         self.assertFalse(self.candidates["runtimeEnabled"])
+        self.assertEqual(self.runtime["dataStatus"], "verified")
+        self.assertEqual(self.runtime["registrationStatus"], "partial_verified_subset")
+        self.assertEqual(self.runtime["registeredItemCount"], 9)
+        self.assertEqual(len(self.runtime["items"]), 9)
         self.assertEqual(
-            self.candidates["dataStatus"], "partially_reviewed_candidate_only"
+            self.runtime["candidateSource"],
+            "app/src/main/assets/stages/chapter_8_label_boxes.candidates.json",
         )
-        self.assertEqual(
-            self.runtime["dataStatus"], "awaiting_coordinate_verification"
-        )
-        self.assertEqual(self.runtime["items"], [])
 
 
 if __name__ == "__main__":
