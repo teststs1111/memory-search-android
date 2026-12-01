@@ -1,6 +1,6 @@
 # Coordinate registration handoff
 
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-01
 
 ## Repository guardrails
 
@@ -117,8 +117,20 @@ Last reviewed: 2026-11-30
 - Chapters 9 and 10 source pairs were also reopened. Their existing review records remain unchanged: Chapter 9 retains three edge-clipped, two near-edge, and missing ランチ; Chapter 10 retains three edge-clipped, one near-edge, and missing バケツ. No alternative source was found in this pass.
 - No real-device test or live-game coordinate alignment is claimed.
 
+## 2026-12-01 partial verified registration: Chapters 6–10
+
+- Rechecked the working branch and PR before writing. PR #1 remains open and unmerged; all changes in this run target only `fix/geometry-aware-two-line-ocr`.
+- Reviewed the committed Chapter 6 and Chapter 7 annotated/clean image pairs again at original dimensions (1404×2496 and 1206×2144 respectively). Chapters 8–10 retain the prior same-scale comparison review and source-pair provenance recorded above.
+- Promoted a conservative subset of complete label boxes into the runtime datasets. A candidate was eligible only when its full backing rectangle was visually grounded, its sourceRect/bounds matched on the 563×1000 normalized basis, it did not touch an image edge, it was not marked near-edge or missing, and it did not participate in any recorded axis-aligned overlap pair.
+- Registered verified subsets: Chapter 6 10/32, Chapter 7 8/35, Chapter 8 9/33, Chapter 9 14/34, Chapter 10 7/35 (48 items total). Each runtime dataset is explicitly marked `registrationStatus: partial_verified_subset`; `pendingItemNames` lists every catalog item not yet registered.
+- All edge-clipped, near-edge, missing-reference, and overlap-participating candidates remain in the separate candidate files only. The candidate files remain `runtimeEnabled: false`; no candidate file was promoted or edited. This intentionally excludes some complete-looking boxes whose axis-aligned candidate bounds intersect another candidate; rotated-label AABBs may cause conservative false positives, but those items remain pending until separately reviewed.
+- Chapter 6/7 original annotated and clean image pairs are committed under `reference/chapter_06` and `reference/chapter_07` and were inspected during this run. Chapters 8–10 use the source-pair reviews and mapped coordinates documented in their candidate files and prior handoff sections.
+- Runtime coordinates are generated as normalized box centers and dimensions from each selected candidate sourceRect. The existing exact-name StageTargetResolver already returns only saved items and silently omits unregistered names; a focused Kotlin test now locks in that partial-dataset behavior. No OCR matching, target-strip detection, overlay placement logic, or gameplay-time coordinate detection was changed.
+- Added `tools/tests/test_partial_verified_stage_subsets.py` to validate catalog order, sourceRect/bounds consistency, edge exclusions, overlap exclusions, runtime subset membership, and normalized center/size conversion for Chapters 6–10.
+- No live-game/device coordinate alignment has been tested. The coordinates are grounded against the reference-image clean base only; device alignment remains a later real-device check.
+
 ## Next work
 
-1. Continue with Chapter 9's unresolved source cases, then Chapter 10, using the same alternate-source search. Do not estimate missing rectangle edges or promote candidates without a complete reference.
-2. If no better source appears, keep the affected items pending and keep Chapters 6–10 runtime datasets empty. Preserve the Chapter 5 baseline and all runtime matching/highlight behavior.
-3. Revisit any item only when a wider annotated reference or user-provided exact source becomes available; a live-game screenshot is required only to validate actual screen alignment, not to invent missing annotation-frame geometry.
+1. Revisit overlap-participating candidates chapter-by-chapter, starting with Chapter 6, using the annotated source geometry. Keep them pending unless a tighter complete backing rectangle can be distinguished without guessing.
+2. Continue searching for uncropped alternatives for the remaining edge-clipped and missing labels in Chapters 6–10. Do not fill missing bounds from scene objects or detector confidence.
+3. Preserve the 48 registered items and the Chapter 5 baseline. Chapters 1–4 remain deferred. Do not change runtime matching or add per-play coordinate detection.
