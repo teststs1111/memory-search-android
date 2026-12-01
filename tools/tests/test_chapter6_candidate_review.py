@@ -74,12 +74,12 @@ class Chapter6CandidateReviewTests(unittest.TestCase):
 
     def test_runtime_dataset_contains_only_partial_verified_subset(self):
         self.assertFalse(self.candidates["runtimeEnabled"])
-        self.assertEqual(self.runtime["dataStatus"], "verified")
-        self.assertEqual(self.runtime["registrationStatus"], "partial_verified_subset")
-        self.assertEqual(self.runtime["registeredItemCount"], 10)
-        self.assertEqual(len(self.runtime["items"]), 10)
+        self.assertEqual(self.stage["dataStatus"], "verified")
+        self.assertEqual(self.stage["registrationStatus"], "partial_verified_subset")
+        self.assertEqual(self.stage["registeredItemCount"], 10)
+        self.assertEqual(len(self.stage["items"]), 10)
         self.assertEqual(
-            self.runtime["candidateSource"],
+            self.stage["candidateSource"],
             "app/src/main/assets/stages/chapter_6_label_boxes.candidates.json",
         )
 
