@@ -69,8 +69,15 @@ def overlap_pairs(items: list[dict]) -> list[list[str]]:
 def validate_candidate_data(data,runtime,catalog,annotated,base):
     if data.get("runtimeEnabled") is not False or data.get("dataStatus")!="partially_reviewed_candidate_only":
         raise SystemExit("Chapter 10 candidate data must remain runtime-disabled")
-    if runtime.get("dataStatus")!="awaiting_coordinate_verification" or runtime.get("items")!=[]:
-        raise SystemExit("Chapter 10 runtime dataset must remain pending and empty")
+    if (
+        runtime.get("dataStatus") != "verified"
+        or runtime.get("registrationStatus") != "partial_verified_subset"
+        or not isinstance(runtime.get("items"), list)
+        or not runtime.get("items")
+        or runtime.get("registeredItemCount") != len(runtime["items"])
+        or runtime.get("candidateSource") != "app/src/main/assets/stages/chapter_10_label_boxes.candidates.json"
+    ):
+        raise SystemExit("Chapter 10 runtime dataset must contain its explicit partial verified subset")
     height,width=base.shape[:2]
     ah,aw=annotated.shape[:2]
     if (width,height)!=(data["actualReferenceImageSize"]["width"],data["actualReferenceImageSize"]["height"]):
