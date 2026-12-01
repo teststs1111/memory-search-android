@@ -161,15 +161,16 @@ class Chapter9CandidateReviewTests(unittest.TestCase):
                 item["itemName"],
             )
 
-    def test_runtime_coordinates_remain_disabled(self):
+    def test_runtime_dataset_contains_only_partial_verified_subset(self):
         self.assertFalse(self.candidates["runtimeEnabled"])
+        self.assertEqual(self.runtime["dataStatus"], "verified")
+        self.assertEqual(self.runtime["registrationStatus"], "partial_verified_subset")
+        self.assertEqual(self.runtime["registeredItemCount"], 14)
+        self.assertEqual(len(self.runtime["items"]), 14)
         self.assertEqual(
-            self.candidates["dataStatus"], "partially_reviewed_candidate_only"
+            self.runtime["candidateSource"],
+            "app/src/main/assets/stages/chapter_9_label_boxes.candidates.json",
         )
-        self.assertEqual(
-            self.runtime["dataStatus"], "awaiting_coordinate_verification"
-        )
-        self.assertEqual(self.runtime["items"], [])
 
 
 if __name__ == "__main__":
