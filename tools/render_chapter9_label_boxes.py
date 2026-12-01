@@ -74,8 +74,15 @@ def validate_candidate_data(data: dict, runtime: dict, catalog: dict, annotated:
         raise SystemExit("Chapter 9 candidate data must remain runtime-disabled")
     if data.get("dataStatus") != "partially_reviewed_candidate_only":
         raise SystemExit("Chapter 9 candidate data must remain review-only")
-    if runtime.get("dataStatus") != "awaiting_coordinate_verification" or runtime.get("items") != []:
-        raise SystemExit("Chapter 9 runtime dataset must remain pending and empty")
+    if (
+        runtime.get("dataStatus") != "verified"
+        or runtime.get("registrationStatus") != "partial_verified_subset"
+        or not isinstance(runtime.get("items"), list)
+        or not runtime.get("items")
+        or runtime.get("registeredItemCount") != len(runtime["items"])
+        or runtime.get("candidateSource") != "app/src/main/assets/stages/chapter_9_label_boxes.candidates.json"
+    ):
+        raise SystemExit("Chapter 9 runtime dataset must contain its explicit partial verified subset")
 
     height, width = base.shape[:2]
     annotated_height, annotated_width = annotated.shape[:2]
