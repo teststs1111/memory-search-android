@@ -61,7 +61,7 @@ class PartialVerifiedStageSubsetTests(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = read_json(STAGES / "item_catalogs.json")
 
-    def test_chapters_six_to_ten_register_only_complete_non_overlapping_boxes(self):
+    def test_chapters_six_to_ten_register_only_complete_visually_reviewed_boxes(self):
         for chapter_number in range(6, 11):
             with self.subTest(chapter=chapter_number):
                 stage_id = f"chapter_{chapter_number}"

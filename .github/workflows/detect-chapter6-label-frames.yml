@@ -33,7 +33,10 @@ jobs:
       - name: Run detector and candidate-review unit tests
         run: |
           set -euo pipefail
-          python -m unittest discover -s tools/tests -p 'test_*.py' -v
+          python -m unittest discover -s tools/tests -p 'test_chapter6_candidate_review.py' -v
+          python -m unittest discover -s tools/tests -p 'test_detect_label_frames.py' -v
+          python -m unittest discover -s tools/tests -p 'test_ocr_reference_labels.py' -v
+          python -m unittest discover -s tools/tests -p 'test_partial_verified_stage_subsets.py' -v
       - name: Validate paired Chapter 6 reference images
         run: |
           set -euo pipefail
