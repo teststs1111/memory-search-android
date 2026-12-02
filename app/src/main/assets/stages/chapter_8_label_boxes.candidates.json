@@ -21,7 +21,7 @@
     "baseSha256": "2aa5632837d273242d44637944615cfce88f653ed6ca402f7bea28910b7734c5",
     "retrievedAt": "2026-11-27"
   },
-  "reviewNote": "32 of 33 catalog entries have candidate boxes traced from the annotated reference and compared against the clean image at the same dimensions. Six candidates touch an image edge and remain pending. The catalog item ネジ has no matching annotated label; an additional visible annotation label ポップコーン is not in the catalog. No runtime coordinates are enabled.",
+  "reviewNote": "32 of 33 catalog entries have candidate boxes traced from the annotated reference and compared against the clean image at the same dimensions. Six candidates touch an image edge and remain pending. The catalog item ネジ has no matching annotated label; an additional visible annotation label ポップコーン is not in the catalog. No runtime coordinates are enabled. Four minor AABB intersections were visually reviewed and explicitly listed under visualReview.acceptedMinorOverlapPairs. Source rectangles are unchanged; all other overlap participants remain pending unless they have no unaccepted overlap.",
   "visualReview": {
     "status": "partially_reviewed_candidate_only",
     "reviewedItemCount": 33,
@@ -135,7 +135,78 @@
       "height": 2144
     },
     "detectorOutputUsedAsCoordinateSource": false,
-    "reviewedAt": "2026-11-27"
+    "reviewedAt": "2026-12-02",
+    "acceptedMinorOverlapPairs": [
+      {
+        "items": [
+          "キーホルダー",
+          "ラッキーボックス"
+        ],
+        "intersectionBasisPx": [
+          5,
+          19
+        ],
+        "intersectionAreaBasisPx": 95,
+        "intersectionRatioOfEachBox": [
+          0.013167,
+          0.01131
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Reviewed in same-scale annotated/base crops: the complete visible backing rectangles are distinct; the remaining axis-aligned bounding-box intersection is a narrow edge strip. The full candidate bounds are retained without trimming."
+      },
+      {
+        "items": [
+          "バスケットボール",
+          "ゲームカード"
+        ],
+        "intersectionBasisPx": [
+          1,
+          37
+        ],
+        "intersectionAreaBasisPx": 37,
+        "intersectionRatioOfEachBox": [
+          0.009408,
+          0.002996
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Reviewed in same-scale annotated/base crops: the complete visible backing rectangles are distinct; the remaining axis-aligned bounding-box intersection is a narrow edge strip. The full candidate bounds are retained without trimming."
+      },
+      {
+        "items": [
+          "ゲームカード",
+          "懐中電灯"
+        ],
+        "intersectionBasisPx": [
+          9,
+          30
+        ],
+        "intersectionAreaBasisPx": 270,
+        "intersectionRatioOfEachBox": [
+          0.021862,
+          0.08167
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Reviewed in same-scale annotated/base crops: the complete visible backing rectangles are distinct; the remaining axis-aligned bounding-box intersection is a narrow edge strip. The full candidate bounds are retained without trimming."
+      },
+      {
+        "items": [
+          "薬莢",
+          "ネジ入れ"
+        ],
+        "intersectionBasisPx": [
+          40,
+          1
+        ],
+        "intersectionAreaBasisPx": 40,
+        "intersectionRatioOfEachBox": [
+          0.007018,
+          0.006167
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Reviewed in same-scale annotated/base crops: the complete visible backing rectangles are distinct; the remaining axis-aligned bounding-box intersection is a narrow edge strip. The full candidate bounds are retained without trimming."
+      }
+    ],
+    "overlapReviewNote": "Four pairs were individually reviewed using crops from the hash-verified annotated/base source pair. Their visible backing rectangles are distinct and the remaining axis-aligned intersections are narrow. Only candidates without any other unaccepted overlap, edge clipping, near-edge uncertainty, or missing-reference issue enter the partial runtime subset. All other overlap pairs remain pending; no detector output was used as a coordinate source."
   },
   "items": [
     {

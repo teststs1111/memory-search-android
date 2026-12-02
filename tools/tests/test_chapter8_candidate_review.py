@@ -134,12 +134,30 @@ class Chapter8CandidateReviewTests(unittest.TestCase):
             self.candidates["visualReview"]["detectorOutputUsedAsCoordinateSource"]
         )
 
+    def test_minor_overlap_pairs_are_explicitly_reviewed(self):
+        review = self.candidates["visualReview"]
+        expected = {
+            frozenset(pair)
+            for pair in (
+                ("キーホルダー", "ラッキーボックス"),
+                ("バスケットボール", "ゲームカード"),
+                ("ゲームカード", "懐中電灯"),
+                ("薬莢", "ネジ入れ"),
+            )
+        }
+        actual = {
+            frozenset(entry["items"])
+            for entry in review["acceptedMinorOverlapPairs"]
+        }
+        self.assertEqual(actual, expected)
+        self.assertEqual(review["status"], "partially_reviewed_candidate_only")
+
     def test_runtime_dataset_contains_only_partial_verified_subset(self):
         self.assertFalse(self.candidates["runtimeEnabled"])
         self.assertEqual(self.runtime["dataStatus"], "verified")
         self.assertEqual(self.runtime["registrationStatus"], "partial_verified_subset")
-        self.assertEqual(self.runtime["registeredItemCount"], 9)
-        self.assertEqual(len(self.runtime["items"]), 9)
+        self.assertEqual(self.runtime["registeredItemCount"], 15)
+        self.assertEqual(len(self.runtime["items"]), 15)
         self.assertEqual(
             self.runtime["candidateSource"],
             "app/src/main/assets/stages/chapter_8_label_boxes.candidates.json",

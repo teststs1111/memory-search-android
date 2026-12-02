@@ -5,22 +5,18 @@
   "referenceImage": "reference/chapter_08/base.jpg",
   "dataStatus": "verified",
   "registrationStatus": "partial_verified_subset",
-  "registeredItemCount": 9,
+  "registeredItemCount": 15,
   "catalogItemCount": 33,
   "candidateSource": "app/src/main/assets/stages/chapter_8_label_boxes.candidates.json",
   "pendingItemNames": [
-    "キーホルダー",
-    "ラッキーボックス",
     "星型クッション",
     "ゲーム機張り紙",
     "ネオンサイン",
     "ロボット",
     "トランシーバー",
-    "バスケットボール",
     "ゲームカード",
     "マイク",
     "ヘッドホン",
-    "懐中電灯",
     "作業用手袋",
     "キャンディアソート",
     "ネコのぬいぐるみ",
@@ -30,12 +26,26 @@
     "ゴールドコイン",
     "レンチ",
     "ハンマー",
-    "ネコの缶バッジ",
-    "薬莢",
-    "ネジ入れ"
+    "ネコの缶バッジ"
   ],
-  "verificationNote": "Only complete, visually grounded label boxes with no axis-aligned candidate overlap were promoted. Edge-clipped, near-edge, missing, and overlap-participating candidates remain unregistered. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
+  "verificationNote": "Only complete, visually grounded boxes are registered. Four explicitly reviewed minor axis-aligned intersections are allowed; a candidate is registered only if it has no other unaccepted overlap, edge, near-edge, or missing-reference issue. The other 17 overlap pairs remain pending. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
   "items": [
+    {
+      "itemId": "chapter_8_item_01",
+      "itemName": "キーホルダー",
+      "x": 0.448490231,
+      "y": 0.1265,
+      "width": 0.197158082,
+      "height": 0.065
+    },
+    {
+      "itemId": "chapter_8_item_02",
+      "itemName": "ラッキーボックス",
+      "x": 0.644760213,
+      "y": 0.175,
+      "width": 0.213143872,
+      "height": 0.07
+    },
     {
       "itemId": "chapter_8_item_05",
       "itemName": "フィギュア",
@@ -77,6 +87,22 @@
       "height": 0.07
     },
     {
+      "itemId": "chapter_8_item_13",
+      "itemName": "バスケットボール",
+      "x": 0.421847247,
+      "y": 0.5645,
+      "width": 0.101243339,
+      "height": 0.069
+    },
+    {
+      "itemId": "chapter_8_item_17",
+      "itemName": "懐中電灯",
+      "x": 0.408525755,
+      "y": 0.6555,
+      "width": 0.103019538,
+      "height": 0.057
+    },
+    {
       "itemId": "chapter_8_item_18",
       "itemName": "プリクラ",
       "x": 0.876554174,
@@ -106,6 +132,22 @@
       "x": 0.877442274,
       "y": 0.9345,
       "width": 0.145648313,
+      "height": 0.047
+    },
+    {
+      "itemId": "chapter_8_item_32",
+      "itemName": "薬莢",
+      "x": 0.580817052,
+      "y": 0.9125,
+      "width": 0.177619893,
+      "height": 0.057
+    },
+    {
+      "itemId": "chapter_8_item_33",
+      "itemName": "ネジ入れ",
+      "x": 0.440497336,
+      "y": 0.9635,
+      "width": 0.245115453,
       "height": 0.047
     }
   ]
