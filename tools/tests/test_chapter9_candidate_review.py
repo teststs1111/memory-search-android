@@ -135,6 +135,44 @@ class Chapter9CandidateReviewTests(unittest.TestCase):
             self.candidates["visualReview"]["detectorOutputUsedAsCoordinateSource"]
         )
 
+    def test_minor_overlap_pairs_are_explicitly_reviewed(self):
+        review = self.candidates["visualReview"]
+        expected = {
+            frozenset(pair)
+            for pair in (
+                ("懐中電灯", "ペットボトル"),
+                ("懐中電灯", "牛乳瓶"),
+                ("牛乳瓶", "缶詰"),
+                ("ビニールテープ", "スプーン"),
+            )
+        }
+        actual = {
+            frozenset(entry["items"])
+            for entry in review["acceptedMinorOverlapPairs"]
+        }
+        self.assertEqual(actual, expected)
+        self.assertEqual(review["status"], "partially_reviewed_candidate_only")
+        self.assertEqual(len(review["overlappingCandidatePairs"]), 11)
+
+    def test_accepted_minor_overlap_metrics_match_source_rectangles(self):
+        by_name = {item["itemName"]: item for item in self.candidates["items"]}
+        for entry in self.candidates["visualReview"]["acceptedMinorOverlapPairs"]:
+            self.assertEqual(entry["reviewStatus"], "accepted_minor_aabb_intersection")
+            first, second = (by_name[name]["sourceRect"] for name in entry["items"])
+            intersection_width = max(0, min(first[2], second[2]) - max(first[0], second[0]))
+            intersection_height = max(0, min(first[3], second[3]) - max(first[1], second[1]))
+            area = intersection_width * intersection_height
+            self.assertEqual(
+                entry["intersectionBasisPx"],
+                [intersection_width, intersection_height],
+            )
+            self.assertEqual(entry["intersectionAreaBasisPx"], area)
+            expected_ratios = (
+                round(area / ((first[2] - first[0]) * (first[3] - first[1])), 6),
+                round(area / ((second[2] - second[0]) * (second[3] - second[1])), 6),
+            )
+            self.assertEqual(tuple(entry["intersectionRatioOfEachBox"]), expected_ratios)
+
     def test_annotation_to_clean_alignment_reproduces_candidate_rectangles(self):
         import cv2
 
@@ -165,8 +203,8 @@ class Chapter9CandidateReviewTests(unittest.TestCase):
         self.assertFalse(self.candidates["runtimeEnabled"])
         self.assertEqual(self.runtime["dataStatus"], "verified")
         self.assertEqual(self.runtime["registrationStatus"], "partial_verified_subset")
-        self.assertEqual(self.runtime["registeredItemCount"], 14)
-        self.assertEqual(len(self.runtime["items"]), 14)
+        self.assertEqual(self.runtime["registeredItemCount"], 19)
+        self.assertEqual(len(self.runtime["items"]), 19)
         self.assertEqual(
             self.runtime["candidateSource"],
             "app/src/main/assets/stages/chapter_9_label_boxes.candidates.json",

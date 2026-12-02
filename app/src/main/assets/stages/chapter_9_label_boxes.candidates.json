@@ -50,7 +50,7 @@
     "inlierRatio": 0.919831,
     "note": "The annotated source is a 1992x2490 lower-section crop and is not the same aspect ratio as the 1404x2496 clean base. Candidate label rectangles were traced in annotated-image pixels, mapped through this transform, then normalized to the 563x1000 coordinate basis."
   },
-  "reviewNote": "33 of 34 Chapter 9 catalog entries have a matching visible annotation label. The annotated image and clean base differ in size/aspect ratio; a feature-matched homography was used to compare them at the same scene scale. Three boxes touch the annotated image edge and two more map marginally beyond the clean base's right edge, so those five remain pending. The catalog item ランチ has no matching annotation label. Two extra annotation labels, 救急箱 and ハサミ, are not in the Chapter 9 catalog. These are review-only candidates; no runtime coordinates are enabled.",
+  "reviewNote": "33 of 34 Chapter 9 catalog entries have a matching visible annotation label. The annotated image and clean base differ in size/aspect ratio; a feature-matched homography was used to compare them at the same scene scale. Three boxes touch the annotated image edge and two more map marginally beyond the clean base's right edge, so those five remain pending. The catalog item ランチ has no matching annotation label. Two extra annotation labels, 救急箱 and ハサミ, are not in the Chapter 9 catalog. Four minor AABB intersections were visually reviewed and explicitly accepted; the other seven overlap pairs remain pending. The candidate file remains runtime-disabled; only the separately listed partial verified subset is used at runtime. No live-game/device alignment is claimed.",
   "visualReview": {
     "status": "partially_reviewed_candidate_only",
     "reviewedItemCount": 34,
@@ -159,7 +159,78 @@
       "baseHeight": 2496
     },
     "detectorOutputUsedAsCoordinateSource": false,
-    "reviewedAt": "2026-11-27"
+    "reviewedAt": "2026-12-02",
+    "acceptedMinorOverlapPairs": [
+      {
+        "items": [
+          "懐中電灯",
+          "ペットボトル"
+        ],
+        "intersectionBasisPx": [
+          4,
+          23
+        ],
+        "intersectionAreaBasisPx": 92,
+        "intersectionRatioOfEachBox": [
+          0.025372,
+          0.034769
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Same-scale annotated/base crops show separate complete label backing rectangles. The AABB intersection is only a 4 px-wide edge strip; full candidate bounds are retained."
+      },
+      {
+        "items": [
+          "懐中電灯",
+          "牛乳瓶"
+        ],
+        "intersectionBasisPx": [
+          4,
+          14
+        ],
+        "intersectionAreaBasisPx": 56,
+        "intersectionRatioOfEachBox": [
+          0.015444,
+          0.015326
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Same-scale annotated/base crops show separate complete label backing rectangles. The AABB intersection is only a 4 px-wide edge strip; full candidate bounds are retained."
+      },
+      {
+        "items": [
+          "牛乳瓶",
+          "缶詰"
+        ],
+        "intersectionBasisPx": [
+          3,
+          2
+        ],
+        "intersectionAreaBasisPx": 6,
+        "intersectionRatioOfEachBox": [
+          0.001642,
+          0.004208
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Same-scale annotated/base crops show separate complete label backing rectangles. The AABB intersection is only a 3×2 px corner strip; full candidate bounds are retained."
+      },
+      {
+        "items": [
+          "ビニールテープ",
+          "スプーン"
+        ],
+        "intersectionBasisPx": [
+          24,
+          2
+        ],
+        "intersectionAreaBasisPx": 48,
+        "intersectionRatioOfEachBox": [
+          0.011483,
+          0.028402
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Same-scale annotated/base crops show distinct backing rectangles with only a 2 px-high AABB edge strip. Full candidate bounds are retained. スプーン itself remains pending because it also intersects the edge-clipped 作業用手袋 candidate."
+      }
+    ],
+    "overlapReviewNote": "Reviewed all 11 AABB intersections using same-scale crops from the hash-verified annotated/base pair. Four pairs were accepted as minor because their complete visible backing rectangles are distinct and the remaining AABB intersection is a narrow edge/corner strip. The other seven pairs remain unaccepted: リンゴ/ほうき, ヘッドホン/タブレット, 木製スタンプ/トランシーバー, リュック/スニーカー, 鍵/プリン, プリン/弁当箱, スプーン/作業用手袋. Edge-clipped and near-edge candidates remain pending. No sourceRect was shifted, shrunk, or inferred from detector output."
   },
   "items": [
     {

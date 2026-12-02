@@ -72,8 +72,8 @@ Last reviewed: 2026-12-02
 ## Chapter 9 review confirmation
 
 - The existing Chapter 9 candidate dataset and aligned annotated/base comparison were rechecked from the exact source pair. The latest review workflow run 45963659191 completed successfully; artifact 15181338666 contains the source pair and comparison.
-- Chapter 9 remains candidate-only: 28 complete boxes, three edge-clipped boxes (クッション, プリン, 作業用手袋), two near-edge mappings (ヘッドホン, タブレット), and missing catalog item ランチ. The two extra annotated labels 救急箱 and ハサミ remain recorded separately. Eleven axis-aligned overlap pairs remain unadjusted.
-- `app/src/main/assets/stages/chapter_9.json` remains empty and awaiting verification. No Chapter 9 coordinates are enabled at runtime.
+- Chapter 9 has 28 complete candidate boxes, three edge-clipped boxes (クッション, プリン, 作業用手袋), two near-edge mappings (ヘッドホン, タブレット), and missing catalog item ランチ. The two extra annotated labels 救急箱 and ハサミ remain recorded separately. Eleven axis-aligned overlap pairs are recorded; four were subsequently accepted as minor after crop review (see 2026-12-02 Chapter 9 overlap review below).
+- The candidate file remains runtime-disabled. The separate `chapter_9.json` dataset now contains a 19-item partial verified subset; all other names remain pending. No Chapter 9 live-game/device alignment is claimed.
 
 ## Chapter 10 review
 
@@ -152,8 +152,17 @@ Last reviewed: 2026-12-02
 - The Chapter 8 review workflow was scoped to its own candidate and shared-subset tests after the previous all-tests run tried to execute image-dependent Chapter 9 tests without that chapter's downloaded source pair. The current Chapter 8 review workflow [46824749368](https://github.com/teststs1111/memory-search-android/actions/runs/46824749368) passed tests, catalog/dataset validators, rendering, and artifact upload.
 - No Chapter 8 runtime OCR or live-device coordinate alignment was tested.
 
+## 2026-12-02 Chapter 9 overlap review
+
+- Rechecked the working branch at `d8b425bd2ac5f4fc7c0e29df51230e2f59bd5739` and confirmed PR #1 remains open and unmerged. The Chapter 9 source pair was downloaded from the hash-pinned atwiki URLs and visually reviewed from the current review artifact [15577112486](https://github.com/teststs1111/memory-search-android/actions/runs/46825289793).
+- Reviewed all 11 candidate AABB intersections with same-scale crops from the exact annotated/base pair. Four pairs have distinct complete visible label backing rectangles and only narrow AABB edge/corner intersections, so they were explicitly accepted without changing any sourceRect: 懐中電灯/ペットボトル (4×23 px; 2.5372% / 3.4769%), 懐中電灯/牛乳瓶 (4×14 px; 1.5444% / 1.5326%), 牛乳瓶/缶詰 (3×2 px; 0.1642% / 0.4208%), and ビニールテープ/スプーン (24×2 px; 1.1483% / 2.8402%).
+- The other seven pairs remain unaccepted and their participants remain pending: リンゴ/ほうき, ヘッドホン/タブレット, 木製スタンプ/トランシーバー, リュック/スニーカー, 鍵/プリン, プリン/弁当箱, and スプーン/作業用手袋. In particular, the backpack/sneaker backings visibly overlap; the 木製スタンプ/トランシーバー intersection is substantial; and the clipped プリン / 作業用手袋 candidates cannot be promoted.
+- Five additional items were registered from unchanged, visually grounded sourceRects: 懐中電灯, ペットボトル, 牛乳瓶, 缶詰, and ビニールテープ. Chapter 9 is now 19/34. スプーン remains pending because its other overlap with edge-clipped 作業用手袋 is unaccepted. Candidate data stays runtime-disabled; no detector output or gameplay-time coordinate detection was used.
+- Added focused tests for the exact accepted-pair set and recomputed intersection metrics. The shared partial-subset test continues to derive the eligible set from accepted/unaccepted overlap metadata, edge/near-edge status, and sourceRect geometry.
+- No runtime OCR, overlay code, or device alignment was changed or tested.
+
 ## Next work
 
-1. Revisit Chapter 9's overlap candidates with same-scale crops, then Chapter 10; register only individually grounded boxes that do not participate in an unaccepted overlap.
+1. Review Chapter 10's 19 AABB overlap pairs using same-scale crops; accept only individually grounded, visually distinct label backings with narrow intersections.
 2. Continue searching for uncropped alternatives for edge-clipped and missing labels across Chapters 6–10. Do not fill missing bounds from scene objects or detector confidence.
-3. Preserve the 60 registered items across Chapters 6–10 and the Chapter 5 baseline. Chapters 1–4 remain deferred. Do not change runtime matching or add per-play coordinate detection.
+3. Preserve the 65 registered items across Chapters 6–10 and the Chapter 5 baseline. Chapters 1–4 remain deferred. Do not change runtime matching or add per-play coordinate detection.

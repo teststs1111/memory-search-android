@@ -5,32 +5,27 @@
   "referenceImage": "reference/chapter_09/base.jpg",
   "dataStatus": "verified",
   "registrationStatus": "partial_verified_subset",
-  "registeredItemCount": 14,
+  "registeredItemCount": 19,
   "catalogItemCount": 34,
   "candidateSource": "app/src/main/assets/stages/chapter_9_label_boxes.candidates.json",
   "pendingItemNames": [
     "クッション",
     "リンゴ",
-    "懐中電灯",
-    "ペットボトル",
-    "牛乳瓶",
     "ヘッドホン",
     "タブレット",
     "木製スタンプ",
     "トランシーバー",
-    "缶詰",
     "ほうき",
     "リュック",
     "スニーカー",
     "鍵",
     "プリン",
-    "ビニールテープ",
     "弁当箱",
     "スプーン",
     "作業用手袋",
     "ランチ"
   ],
-  "verificationNote": "Only complete, visually grounded label boxes with no axis-aligned candidate overlap were promoted. Edge-clipped, near-edge, missing, and overlap-participating candidates remain unregistered. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
+  "verificationNote": "Only complete, visually grounded boxes are registered. Four explicitly reviewed minor AABB intersections are allowed; the other seven overlap pairs remain pending. Five additional items were registered from unchanged sourceRect values: 懐中電灯, ペットボトル, 牛乳瓶, 缶詰, ビニールテープ. スプーン remains pending because its second overlap with edge-clipped 作業用手袋 is unaccepted. Edge-clipped, near-edge, missing-reference, and all other unaccepted-overlap participants remain candidate-only. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
   "items": [
     {
       "itemId": "chapter_9_item_01",
@@ -73,6 +68,30 @@
       "height": 0.05
     },
     {
+      "itemId": "chapter_9_item_08",
+      "itemName": "懐中電灯",
+      "x": 0.310834813,
+      "y": 0.6225,
+      "width": 0.174067496,
+      "height": 0.037
+    },
+    {
+      "itemId": "chapter_9_item_09",
+      "itemName": "ペットボトル",
+      "x": 0.446714032,
+      "y": 0.606,
+      "width": 0.111900533,
+      "height": 0.042
+    },
+    {
+      "itemId": "chapter_9_item_10",
+      "itemName": "牛乳瓶",
+      "x": 0.446714032,
+      "y": 0.656,
+      "width": 0.111900533,
+      "height": 0.058
+    },
+    {
       "itemId": "chapter_9_item_11",
       "itemName": "工具箱",
       "x": 0.756660746,
@@ -105,12 +124,28 @@
       "height": 0.04
     },
     {
+      "itemId": "chapter_9_item_19",
+      "itemName": "缶詰",
+      "x": 0.552397869,
+      "y": 0.6945,
+      "width": 0.110124334,
+      "height": 0.023
+    },
+    {
       "itemId": "chapter_9_item_21",
       "itemName": "メジャー",
       "x": 0.257548845,
       "y": 0.78,
       "width": 0.156305506,
       "height": 0.03
+    },
+    {
+      "itemId": "chapter_9_item_26",
+      "itemName": "ビニールテープ",
+      "x": 0.706039076,
+      "y": 0.892,
+      "width": 0.168738899,
+      "height": 0.044
     },
     {
       "itemId": "chapter_9_item_30",
