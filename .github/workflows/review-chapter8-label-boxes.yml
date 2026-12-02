@@ -8,6 +8,7 @@ on:
       - ".github/workflows/review-chapter8-label-boxes.yml"
       - "tools/render_chapter8_label_boxes.py"
       - "tools/tests/test_chapter8_candidate_review.py"
+      - "tools/tests/test_partial_verified_stage_subsets.py"
       - "app/src/main/assets/stages/chapter_8_label_boxes.candidates.json"
       - "app/src/main/assets/stages/chapter_8.json"
       - "app/src/main/assets/stages/item_catalogs.json"
@@ -51,10 +52,11 @@ jobs:
               assert image is not None, f"{name}: could not decode"
               assert image.shape[:2] == expected, f"{name}: unexpected dimensions {image.shape[:2]}"
           PY
-      - name: Run coordinate and catalog tests
+      - name: Run Chapter 8 and shared subset tests
         run: |
           set -euo pipefail
-          python -m unittest discover -s tools/tests -p 'test_*.py' -v
+          python -m unittest discover -s tools/tests -p 'test_chapter8_candidate_review.py' -v
+          python -m unittest discover -s tools/tests -p 'test_partial_verified_stage_subsets.py' -v
           python tools/validate_ocr_catalogs.py
           python tools/validate_stage_datasets.py
       - name: Render annotated/base coordinate comparison

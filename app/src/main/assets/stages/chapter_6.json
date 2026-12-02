@@ -26,7 +26,7 @@
     "ヘッドホン",
     "サンドイッチ"
   ],
-  "verificationNote": "Only complete, visually grounded boxes are registered. Six explicitly reviewed minor axis-aligned intersections remain in the runtime subset because the visible label backings are distinct; all other overlapping, edge-clipped, near-edge, and missing candidates remain pending. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
+  "verificationNote": "Only complete, visually grounded boxes are registered. Six explicitly reviewed minor axis-aligned intersections are allowed; a candidate is registered only if it has no other unaccepted overlap, edge, near-edge, or missing-reference issue. The other eight overlap pairs remain pending. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
   "items": [
     {
       "itemId": "chapter_6_item_01",
