@@ -1,6 +1,6 @@
 # Coordinate registration handoff
 
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-02
 
 ## Repository guardrails
 
@@ -132,6 +132,16 @@ Last reviewed: 2026-12-01
 - The first Chapter 9 review attempt exposed stale review assertions that still required empty runtime datasets. Updated the Chapter 6–10 candidate-review tests to assert the explicit partial verified subsets. The Chapter 9 and Chapter 10 renderers now accept only the corresponding `partial_verified_subset` runtime dataset with a matching registered count and candidate-source path.
 - The Chapter 10 original-reference fetch workflow run [46593821803](https://github.com/teststs1111/memory-search-android/actions/runs/46593821803) completed successfully. A pull-request trigger was added to the Chapter 10 review workflow so its renderer and source-hash validation can run on PR updates; no completed Chapter 10 review result is confirmed yet.
 - The separate full branch validation (Kotlin unit tests and debug APK build) was not observable in the available run results for this pass, so no success is claimed for those jobs.
+
+## 2026-12-02 Chapter 6 overlap triage
+
+- Rechecked the working branch at `db3de75abbdeb2711a0d271dc5929bb5161f7a7c`; PR #1 remains open/draft and unmerged. The Chapter 6 runtime subset remains 10/32; no candidate or runtime coordinate was changed in this pass.
+- Recomputed all 14 Chapter 6 axis-aligned candidate-bound intersections directly from the stored integer `sourceRect` values on the 563×1000 basis. Six pairs intersect by less than 5% of both participating rectangles: バスケット/風車 (6×4 px), 風車/双眼鏡 (2×10 px), サッカーボール/円盤 (34×3 px), 円盤/キャンディ (4×28 px), 水筒/スニーカー (55×2 px), and ラケット/スニーカー (49×3 px). ラケット remains edge-clipped/pending.
+- The remaining eight pairs have a larger intersection in at least one rectangle. Several labels are rotated or placed very close together, so these axis-aligned intersections are a triage metric only; they do not prove the visible colored backing polygons physically overlap. No box was shrunk, shifted, or promoted based on the percentage metric.
+- Updated the Chapter 6 review workflow artifact to include the exact annotated/base source pair, candidate JSON, and runtime subset alongside the comparison previews. This enables reproducible close inspection of the six minor intersections before considering any additional registration.
+- Latest shared branch validation run [46594002236](https://github.com/teststs1111/memory-search-android/actions/runs/46594002236): catalog validation, stage dataset validation, Kotlin unit tests, Debug APK build, and APK upload all succeeded. The separate Chapter 5 ML Kit instrumented job failed before test execution because the GitHub-hosted Android emulator did not boot before timeout (`Timeout waiting for emulator to boot`); this is an environment startup failure, not an OCR pass or a test assertion result.
+- Chapter 9 and Chapter 10 review workflows [46594007387](https://github.com/teststs1111/memory-search-android/actions/runs/46594007387) and [46594007379](https://github.com/teststs1111/memory-search-android/actions/runs/46594007379) completed successfully on the current branch head.
+- No real-device test or live-game coordinate alignment is claimed.
 
 ## Next work
 
