@@ -9,7 +9,7 @@
     "width": 563,
     "height": 1000
   },
-  "reviewNote": "Visual review performed against the original annotated reference and clean base using normalized coordinates on the 563x1000 coordinate basis. The committed source pair is 1404x2496 with the same framing/aspect ratio. 27 candidate boxes have complete visible boundaries; five touch an image edge and remain pending because the full original frame extent is not visible. Candidate coordinates remain disabled for runtime use.",
+  "reviewNote": "Visual review performed against the original annotated reference and clean base using normalized coordinates on the 563x1000 coordinate basis. The committed source pair is 1404x2496 with the same framing/aspect ratio. 27 candidate boxes have complete visible boundaries; five touch an image edge and remain pending because the full original frame extent is not visible. Candidate coordinates remain disabled for runtime use. Six minor AABB-overlap pairs were visually reviewed and explicitly listed under visualReview.acceptedMinorOverlapPairs; all other overlap participants remain pending. Candidate file remains runtime-disabled.",
   "sourceImage": "https://img.atwiki.jp/eden_jp/attach/46/153/%E7%AC%AC6%E7%AB%A0.jpeg",
   "items": [
     {
@@ -711,7 +711,113 @@
     "actualReferenceImageSize": {
       "width": 1404,
       "height": 2496
-    }
+    },
+    "acceptedMinorOverlapPairs": [
+      {
+        "items": [
+          "バスケット",
+          "風車"
+        ],
+        "intersectionBasisPx": [
+          6,
+          4
+        ],
+        "intersectionAreaBasisPx": 24,
+        "intersectionRatioOfEachBox": [
+          0.009615,
+          0.008333
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Reviewed on same-scale annotated/base crop sheet: complete label backings are visually distinct; only the listed small axis-aligned bounding-box intersection remains in the runtime glow rectangles."
+      },
+      {
+        "items": [
+          "風車",
+          "双眼鏡"
+        ],
+        "intersectionBasisPx": [
+          2,
+          10
+        ],
+        "intersectionAreaBasisPx": 20,
+        "intersectionRatioOfEachBox": [
+          0.006944,
+          0.004298
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Reviewed on same-scale annotated/base crop sheet: complete label backings are visually distinct; only the listed small axis-aligned bounding-box intersection remains in the runtime glow rectangles."
+      },
+      {
+        "items": [
+          "サッカーボール",
+          "円盤"
+        ],
+        "intersectionBasisPx": [
+          34,
+          3
+        ],
+        "intersectionAreaBasisPx": 102,
+        "intersectionRatioOfEachBox": [
+          0.023927,
+          0.03677
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Reviewed on same-scale annotated/base crop sheet: complete label backings are visually distinct; only the listed small axis-aligned bounding-box intersection remains in the runtime glow rectangles."
+      },
+      {
+        "items": [
+          "円盤",
+          "キャンディ"
+        ],
+        "intersectionBasisPx": [
+          4,
+          28
+        ],
+        "intersectionAreaBasisPx": 112,
+        "intersectionRatioOfEachBox": [
+          0.040375,
+          0.024978
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Reviewed on same-scale annotated/base crop sheet: complete label backings are visually distinct; only the listed small axis-aligned bounding-box intersection remains in the runtime glow rectangles."
+      },
+      {
+        "items": [
+          "円盤",
+          "紙飛行機"
+        ],
+        "intersectionBasisPx": [
+          12,
+          14
+        ],
+        "intersectionAreaBasisPx": 168,
+        "intersectionRatioOfEachBox": [
+          0.060562,
+          0.031373
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Reviewed on same-scale annotated/base crop sheet: complete label backings are visually distinct; only the listed small axis-aligned bounding-box intersection remains in the runtime glow rectangles."
+      },
+      {
+        "items": [
+          "水筒",
+          "スニーカー"
+        ],
+        "intersectionBasisPx": [
+          55,
+          2
+        ],
+        "intersectionAreaBasisPx": 110,
+        "intersectionRatioOfEachBox": [
+          0.029085,
+          0.02381
+        ],
+        "reviewStatus": "accepted_minor_aabb_intersection",
+        "reviewNote": "Reviewed on same-scale annotated/base crop sheet: complete label backings are visually distinct; only the listed small axis-aligned bounding-box intersection remains in the runtime glow rectangles."
+      }
+    ],
+    "overlapReviewNote": "Six listed pairs were individually reviewed using crops from the exact annotated/base source pair. Their label backings are visually distinct and their axis-aligned candidate bounds intersect only slightly. These explicit exceptions may remain in the partial runtime subset; every other overlap pair remains pending. This is a manual review decision, not a detector-confidence promotion.",
+    "reviewedAt": "2026-12-02"
   },
   "sourceAudit": {
     "reviewedAt": "2026-11-30",

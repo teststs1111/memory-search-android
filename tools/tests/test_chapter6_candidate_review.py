@@ -65,19 +65,33 @@ class Chapter6CandidateReviewTests(unittest.TestCase):
         self.assertEqual(detector["unmatchedItemNames"], [])
         self.assertFalse(detector["usedAsCoordinateSource"])
 
-    def test_overlapping_boxes_are_recorded_without_auto_correction(self):
-        self.assertEqual(len(self.candidates["visualReview"]["overlappingCandidatePairs"]), 14)
-        self.assertEqual(
-            self.candidates["visualReview"]["status"],
-            "partially_reviewed_candidate_only",
-        )
+    def test_overlapping_boxes_are_recorded_and_minor_pairs_are_explicitly_reviewed(self):
+        review = self.candidates["visualReview"]
+        self.assertEqual(len(review["overlappingCandidatePairs"]), 14)
+        expected_accepted = {
+            frozenset(pair)
+            for pair in (
+                ("バスケット", "風車"),
+                ("風車", "双眼鏡"),
+                ("サッカーボール", "円盤"),
+                ("円盤", "キャンディ"),
+                ("円盤", "紙飛行機"),
+                ("水筒", "スニーカー"),
+            )
+        }
+        actual_accepted = {
+            frozenset(entry["items"])
+            for entry in review["acceptedMinorOverlapPairs"]
+        }
+        self.assertEqual(actual_accepted, expected_accepted)
+        self.assertEqual(review["status"], "partially_reviewed_candidate_only")
 
     def test_runtime_dataset_contains_only_partial_verified_subset(self):
         self.assertFalse(self.candidates["runtimeEnabled"])
         self.assertEqual(self.stage["dataStatus"], "verified")
         self.assertEqual(self.stage["registrationStatus"], "partial_verified_subset")
-        self.assertEqual(self.stage["registeredItemCount"], 10)
-        self.assertEqual(len(self.stage["items"]), 10)
+        self.assertEqual(self.stage["registeredItemCount"], 16)
+        self.assertEqual(len(self.stage["items"]), 16)
         self.assertEqual(
             self.stage["candidateSource"],
             "app/src/main/assets/stages/chapter_6_label_boxes.candidates.json",

@@ -5,26 +5,20 @@
   "referenceImage": "reference/chapter_06/base.jpg",
   "dataStatus": "verified",
   "registrationStatus": "partial_verified_subset",
-  "registeredItemCount": 10,
+  "registeredItemCount": 16,
   "catalogItemCount": 32,
   "candidateSource": "app/src/main/assets/stages/chapter_6_label_boxes.candidates.json",
   "pendingItemNames": [
     "バードフィーダー",
     "バケツ",
-    "バスケット",
     "ネズミぬいぐるみ",
     "鈴",
-    "風車",
     "ハンカチ",
     "双眼鏡",
     "傘",
     "スクールバッグ",
-    "サッカーボール",
-    "円盤",
     "鉢植え",
-    "キャンディ",
     "紙飛行機",
-    "水筒",
     "ラケット",
     "スニーカー",
     "虫メガネ",
@@ -32,86 +26,134 @@
     "ヘッドホン",
     "サンドイッチ"
   ],
-  "verificationNote": "Only complete, visually grounded label boxes with no axis-aligned candidate overlap were promoted. Edge-clipped, near-edge, missing, and overlap-participating candidates remain unregistered. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
+  "verificationNote": "Only complete, visually grounded boxes are registered. Six explicitly reviewed minor axis-aligned intersections remain in the runtime subset because the visible label backings are distinct; all other overlapping, edge-clipped, near-edge, and missing candidates remain pending. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
   "items": [
     {
       "itemId": "chapter_6_item_01",
       "itemName": "バルーン",
-      "x": 0.154529307,
+      "x": 0.154529,
       "y": 0.189,
-      "width": 0.188277087,
+      "width": 0.188277,
       "height": 0.034
     },
     {
       "itemId": "chapter_6_item_02",
       "itemName": "バードハウス",
-      "x": 0.6669627,
+      "x": 0.666963,
       "y": 0.2625,
-      "width": 0.165186501,
+      "width": 0.165187,
       "height": 0.067
     },
     {
       "itemId": "chapter_6_item_04",
       "itemName": "リボン",
-      "x": 0.595026643,
+      "x": 0.595027,
       "y": 0.416,
-      "width": 0.152753108,
+      "width": 0.152753,
       "height": 0.038
     },
     {
       "itemId": "chapter_6_item_05",
       "itemName": "カメラ",
-      "x": 0.310834813,
+      "x": 0.310835,
       "y": 0.52,
-      "width": 0.181172291,
+      "width": 0.181172,
       "height": 0.046
+    },
+    {
+      "itemId": "chapter_6_item_07",
+      "itemName": "バスケット",
+      "x": 0.390764,
+      "y": 0.57,
+      "width": 0.092362,
+      "height": 0.048
+    },
+    {
+      "itemId": "chapter_6_item_10",
+      "itemName": "風車",
+      "x": 0.468917,
+      "y": 0.62,
+      "width": 0.085258,
+      "height": 0.06
     },
     {
       "itemId": "chapter_6_item_11",
       "itemName": "ショベル",
-      "x": 0.709591474,
+      "x": 0.709591,
       "y": 0.5785,
-      "width": 0.115452931,
+      "width": 0.115453,
       "height": 0.067
     },
     {
       "itemId": "chapter_6_item_15",
       "itemName": "本",
-      "x": 0.823268206,
+      "x": 0.823268,
       "y": 0.714,
-      "width": 0.090586146,
+      "width": 0.090586,
       "height": 0.034
+    },
+    {
+      "itemId": "chapter_6_item_17",
+      "itemName": "サッカーボール",
+      "x": 0.384547,
+      "y": 0.7125,
+      "width": 0.154529,
+      "height": 0.049
+    },
+    {
+      "itemId": "chapter_6_item_18",
+      "itemName": "円盤",
+      "x": 0.302842,
+      "y": 0.753,
+      "width": 0.129663,
+      "height": 0.038
+    },
+    {
+      "itemId": "chapter_6_item_20",
+      "itemName": "キャンディ",
+      "x": 0.17762,
+      "y": 0.7735,
+      "width": 0.134991,
+      "height": 0.059
     },
     {
       "itemId": "chapter_6_item_22",
       "itemName": "シャトルコック",
-      "x": 0.622557726,
+      "x": 0.622558,
       "y": 0.788,
-      "width": 0.154529307,
+      "width": 0.154529,
       "height": 0.052
+    },
+    {
+      "itemId": "chapter_6_item_23",
+      "itemName": "水筒",
+      "x": 0.754885,
+      "y": 0.7745,
+      "width": 0.110124,
+      "height": 0.061
     },
     {
       "itemId": "chapter_6_item_29",
       "itemName": "手袋",
-      "x": 0.324156306,
+      "x": 0.324156,
       "y": 0.912,
-      "width": 0.186500888,
+      "width": 0.186501,
       "height": 0.058
     },
     {
       "itemId": "chapter_6_item_31",
       "itemName": "扇子",
-      "x": 0.497335702,
+      "x": 0.497336,
       "y": 0.9655,
-      "width": 0.138543517,
+      "width": 0.138544,
       "height": 0.039
     },
     {
       "itemId": "chapter_6_item_32",
       "itemName": "ジュース",
-      "x": 0.825932504,
+      "x": 0.825933,
       "y": 0.9525,
-      "width": 0.213143872,
+      "width": 0.213144,
       "height": 0.047
     }
   ]
