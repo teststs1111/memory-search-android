@@ -3,6 +3,105 @@
   "stageName": "第7章",
   "coordinateSystem": "normalized_0_to_1",
   "referenceImage": "reference/chapter_07/base.jpg",
-  "dataStatus": "awaiting_coordinate_verification",
-  "items": []
+  "dataStatus": "verified",
+  "registrationStatus": "partial_verified_subset",
+  "registeredItemCount": 8,
+  "catalogItemCount": 35,
+  "candidateSource": "app/src/main/assets/stages/chapter_7_label_boxes.candidates.json",
+  "pendingItemNames": [
+    "ビーチボール",
+    "デスクライト",
+    "化学本",
+    "砂時計",
+    "傘",
+    "壊れたロボット",
+    "卓上カレンダー",
+    "ノートパソコン",
+    "デジタル時計",
+    "電卓",
+    "タブレット",
+    "クリップボード",
+    "ハサミ",
+    "ストップウォッチ",
+    "メガネ",
+    "キーボード",
+    "ウェットティッシュ",
+    "ハンドミラー",
+    "トランプ",
+    "メジャー",
+    "ゴミ箱",
+    "ゴーグル",
+    "ルービックキューブ",
+    "救急箱",
+    "メモ用紙",
+    "ボールペン",
+    "割れマグカップ"
+  ],
+  "verificationNote": "Only complete, visually grounded label boxes with no axis-aligned candidate overlap were promoted. Edge-clipped, near-edge, missing, and overlap-participating candidates remain unregistered. Candidate source remains runtime-disabled. Gameplay-time coordinate detection is not used.",
+  "items": [
+    {
+      "itemId": "chapter_7_item_01",
+      "itemName": "鉢植え",
+      "x": 0.471580817,
+      "y": 0.0715,
+      "width": 0.126110124,
+      "height": 0.069
+    },
+    {
+      "itemId": "chapter_7_item_02",
+      "itemName": "積み木",
+      "x": 0.462699822,
+      "y": 0.134,
+      "width": 0.186500888,
+      "height": 0.046
+    },
+    {
+      "itemId": "chapter_7_item_03",
+      "itemName": "ヘッドホン",
+      "x": 0.469804618,
+      "y": 0.1865,
+      "width": 0.25044405,
+      "height": 0.041
+    },
+    {
+      "itemId": "chapter_7_item_04",
+      "itemName": "ペットボトル",
+      "x": 0.171403197,
+      "y": 0.3045,
+      "width": 0.172291297,
+      "height": 0.079
+    },
+    {
+      "itemId": "chapter_7_item_05",
+      "itemName": "ファイルボックス",
+      "x": 0.469804618,
+      "y": 0.2985,
+      "width": 0.197158082,
+      "height": 0.065
+    },
+    {
+      "itemId": "chapter_7_item_06",
+      "itemName": "クッション",
+      "x": 0.864120782,
+      "y": 0.277,
+      "width": 0.154529307,
+      "height": 0.064
+    },
+    {
+      "itemId": "chapter_7_item_25",
+      "itemName": "座布団",
+      "x": 0.19982238,
+      "y": 0.7035,
+      "width": 0.261101243,
+      "height": 0.063
+    },
+    {
+      "itemId": "chapter_7_item_32",
+      "itemName": "スリッパ",
+      "x": 0.194493783,
+      "y": 0.961,
+      "width": 0.289520426,
+      "height": 0.056
+    }
+  ]
 }
